@@ -33,15 +33,10 @@ An end-to-end, reproducible clinical data engineering pipeline that ingests live
 
 ## Interactive Dashboard Preview
 
-### 1. Unfiltered Ingestion View (Ontology Audit)
-Shows all ingested FHIR `Observation` records from the public sandbox, immediately surfacing real-world data quality issues—such as non-clinical test payloads (`cadmium_dissolved`, custom URLs) mixed with valid clinical entries.
+Live SQL-Filtered Clinical Cohort (`http://loinc.org` + `male`)
+Applying native Superset filters triggers live SQL queries against PostgreSQL, you can isolate pure LOINC-coded clinical measurements (e.g., *Cardiac Troponin T*, *Pain severity*, *IgE Serum*) and recalculate the distinct pseudonymized patient KPI dynamically.
 
-![Unfiltered Clinical FHIR Dashboard](assets/dashboard_unfiltered.png)
-
-### 2. Live SQL-Filtered Clinical Cohort (`http://loinc.org` + `male`)
-Applying native Superset filters triggers live SQL queries against PostgreSQL, isolating pure LOINC-coded clinical measurements (e.g., *Cardiac Troponin T*, *Pain severity*, *IgE Serum*) and recalculating the distinct pseudonymized patient KPI dynamically.
-
-![LOINC Filtered Clinical FHIR Dashboard](assets/dashboard_loinc_filtered.png)
+![Live filtering](assets/Screen_Recording_2026-12-12_214327__.gif)
 
 ---
 
